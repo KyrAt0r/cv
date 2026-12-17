@@ -4,16 +4,17 @@ import screenshotUrl from '@/assets/pet-project.png'
 import Card from '@/ui-kit/card'
 import Section from '@/ui-kit/section'
 import TagList from '@/ui-kit/tag-list'
+import { petProject } from './content'
 </script>
 
 <template>
   <Section title="// пет-проект">
     <Card>
-      <template #header>Сервис портфеля</template>
-      <template #header-additional>личный</template>
-      <p>Учёт ИИС/брокерского счёта, импорт отчётов, графики, котировки MOEX.</p>
+      <template #header>{{ petProject.title }}</template>
+      <template #header-additional>{{ petProject.status }}</template>
+      <p>{{ petProject.description }}</p>
       <template #footer>
-        <TagList :icons="techTagIcons" :tags="['Vue', 'Tailwind']" />
+        <TagList :icons="techTagIcons" :tags="petProject.tags" />
       </template>
       <template #screenshot>
         <img

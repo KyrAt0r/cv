@@ -13,5 +13,3 @@ export const companies = {
     career: 'https://career.habr.com/companies/parma',
   },
 }
-
-export const trioooUrl = 'https://triooo.ru/'

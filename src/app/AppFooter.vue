@@ -1,5 +1,9 @@
+<script setup lang="ts">
+import { profile } from './profile'
+</script>
+
 <template>
-  <footer class="page-footer">Вадим Латыпов · ноябрь 2026</footer>
+  <footer class="page-footer">{{ profile.name }} · {{ profile.updated }}</footer>
 </template>
 
 <style scoped>
