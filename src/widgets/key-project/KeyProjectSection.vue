@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { techTagIcons } from '@/assets/icons/tech'
-import { keyProject } from './content'
 import calendarShot from '@/assets/potok/calendar.png'
 import companyShot from '@/assets/potok/company.png'
 import integrationsShot from '@/assets/potok/integrations.png'
@@ -15,6 +14,9 @@ import Heading from '@/ui-kit/heading'
 import List from '@/ui-kit/list'
 import Section from '@/ui-kit/section'
 import TagList from '@/ui-kit/tag-list'
+import { keyProject } from './content'
+
+const { title, companyLabel, periodLabel, description, role, sections, tags } = keyProject
 
 const shots = [
   { src: calendarShot, alt: 'Календарь' },
@@ -39,18 +41,16 @@ function stepShot(delta: number) {
 <template>
   <Section title="// ключевой проект">
     <Card>
-      <template #header>{{ keyProject.title }}</template>
-      <template #header-additional
-        >{{ keyProject.companyLabel }} · {{ keyProject.periodLabel }}</template
-      >
-      <p>{{ keyProject.description }}</p>
+      <template #header>{{ title }}</template>
+      <template #header-additional>{{ companyLabel }} · {{ periodLabel }}</template>
+      <p>{{ description }}</p>
       <p>
         <strong>Моя роль:</strong>
-        {{ keyProject.role }}
+        {{ role }}
       </p>
 
       <section
-        v-for="block in keyProject.sections"
+        v-for="block in sections"
         :key="block.title"
         class="case-section"
         :class="{ pride: block.pride }"
@@ -65,7 +65,7 @@ function stepShot(delta: number) {
       </section>
 
       <template #footer>
-        <TagList :icons="techTagIcons" :tags="keyProject.tags" />
+        <TagList :icons="techTagIcons" :tags="tags" />
       </template>
       <template #screenshot>
         <div class="shots">

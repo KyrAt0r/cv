@@ -6,14 +6,20 @@ import Section from '@/ui-kit/section'
 import { contacts } from './content'
 
 const icons = { github, telegram, vk, email: gmail } as const
+
+const contactLinks = contacts.map((contact) => ({
+  href: contact.href,
+  label: contact.label,
+  icon: icons[contact.id],
+}))
 </script>
 
 <template>
   <Section title="// контакты">
     <Card class="contacts">
-      <template v-for="(contact, index) in contacts" :key="contact.href">
+      <template v-for="(contact, index) in contactLinks" :key="contact.href">
         <template v-if="index > 0"> · </template>
-        <Link :href="contact.href" :icon="icons[contact.id]">{{ contact.label }}</Link>
+        <Link :href="contact.href" :icon="contact.icon">{{ contact.label }}</Link>
       </template>
     </Card>
   </Section>

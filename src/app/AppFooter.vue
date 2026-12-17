@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { profile } from './profile'
+
+const { name, updated } = profile
 </script>
 
 <template>
-  <footer class="page-footer">{{ profile.name }} · {{ profile.updated }}</footer>
+  <footer class="page-footer">{{ name }} · {{ updated }}</footer>
 </template>
 
 <style scoped>

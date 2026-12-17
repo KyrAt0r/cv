@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import Heading from '@/ui-kit/heading'
 import { profile } from './profile'
+
+const { name, summary } = profile
 </script>
 
 <template>
-  <Heading :level="1" class="page-title">{{ profile.name }}</Heading>
-  <p class="sub">{{ profile.summary }}</p>
+  <Heading :level="1" class="page-title">{{ name }}</Heading>
+  <p class="sub">{{ summary }}</p>
 </template>
 
 <style scoped>

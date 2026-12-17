@@ -5,16 +5,18 @@ import Card from '@/ui-kit/card'
 import Section from '@/ui-kit/section'
 import TagList from '@/ui-kit/tag-list'
 import { petProject } from './content'
+
+const { title, status, description, tags } = petProject
 </script>
 
 <template>
   <Section title="// пет-проект">
     <Card>
-      <template #header>{{ petProject.title }}</template>
-      <template #header-additional>{{ petProject.status }}</template>
-      <p>{{ petProject.description }}</p>
+      <template #header>{{ title }}</template>
+      <template #header-additional>{{ status }}</template>
+      <p>{{ description }}</p>
       <template #footer>
-        <TagList :icons="techTagIcons" :tags="petProject.tags" />
+        <TagList :icons="techTagIcons" :tags="tags" />
       </template>
       <template #screenshot>
         <img
